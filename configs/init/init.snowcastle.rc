@@ -49,3 +49,32 @@ on late-fs
 # ZRAM
 on early-boot
     swapon_all /vendor/etc/fstab.zram
+
+# Boot-time hardware bring-up.
+# apple-z2 is built into the kernel and probes at ~0.4s, before /vendor is
+# mounted, so the touch firmware load fails with -E2. Rebind once the firmware
+# at /vendor/firmware/apple/n66-fwstart.z2fw is readable; also cap the CPU.
+service vendor.snowcastle_boot /vendor/bin/sh /vendor/bin/snowcastle_boot.sh
+    class core
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs-data
+    start vendor.snowcastle_boot
+
+# Deferred bring-up: runs only after the framework is fully up. Loading kernel
+# modules or swapping the graphics driver during post-fs-data raced with
+# zygote/system_server and made init reboot the device.
+service vendor.snowcastle_postboot /vendor/bin/sh /vendor/bin/snowcastle_postboot.sh
+    class core
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor.snowcastle_postboot

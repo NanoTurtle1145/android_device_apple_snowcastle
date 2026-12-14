@@ -1,9 +1,42 @@
 # DMA
 apple-sio-dma
-
 # SoC
 apple-sio
 pmp_t8015_v1
-
 # Touchscreen
-apple_z2
+apple_hidspi_ts
+# WiFi
+rfkill
+cfg80211
+mac80211
+brcmutil
+brcmfmac
+brcmfmac-wcc
+brcmfmac-bca
+brcmfmac-cyw
+# Bluetooth
+bluetooth
+btbcm
+hci_uart
+hci_bcm4377
+bnep
+rfcomm
+hidp
+# Audio
+soundcore
+snd
+snd-pcm
+snd-timer
+snd-pcm-dmaengine
+virt-dma
+snd-soc-core
+snd-soc-simple-card-utils
+snd-soc-simple-card
+snd-soc-apple-s8000-mca
+snd-soc-apple-maggie
+snd-soc-cs42l71
+snd-soc-cs35l19
+clk-apple-aop-audio
+clk-apple-nco
+apple-aop-smc
+apple-aop-spuapp

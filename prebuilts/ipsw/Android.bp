@@ -14,4 +14,5 @@ cc_prebuilt_binary {
     },
     recovery_available: true,
     vendor: true,
+    ignore_max_page_size: true,
 }

@@ -11,6 +11,12 @@ include device/mainline/common/BoardConfigMainlineCommon.mk
 # A/B
 AB_OTA_UPDATER := false
 
+# Camera
+# Real Apple ISP camera support is not available yet: the ISP driver exists
+# upstream for other SoCs but the A9 sensor/DART descriptions are missing.
+# Use the emulated provider so the camera framework and apps can be exercised.
+TARGET_CAMERA_PROVIDER_HAL := emulated
+
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a

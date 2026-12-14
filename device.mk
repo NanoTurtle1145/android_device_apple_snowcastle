@@ -51,6 +51,23 @@ TARGET_ENABLE_FBKEYBOARD := true
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/prebuilts/firmware/,$(TARGET_COPY_OUT_VENDOR)/firmware/)
 
+# Graphics: Mesa EGL/GLES + gallium and the PowerVR Vulkan ICD are baked into the
+# images. The EGL loader prefers /vendor/lib64/egl over /system, and the Vulkan
+# loader resolves HALs through the sphal namespace, so no post-boot overlay is needed.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilts/gpu/libEGL.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libEGL_angle.so \
+    $(DEVICE_PATH)/prebuilts/gpu/libGLESv2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLESv2_angle.so \
+    $(DEVICE_PATH)/prebuilts/gpu/libgallium_dri.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libgallium_dri.so \
+    $(DEVICE_PATH)/prebuilts/gpu/libgallium_dri.so:$(TARGET_COPY_OUT_SYSTEM)/lib64/libgallium_dri.so \
+    $(DEVICE_PATH)/prebuilts/gpu/libvulkan_powervr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vulkan.powervr.so \
+    $(DEVICE_PATH)/configs/scripts/snowcastle_boot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/snowcastle_boot.sh \
+    $(DEVICE_PATH)/configs/scripts/snowcastle_postboot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/snowcastle_postboot.sh
+
+# Use the PowerVR Vulkan ICD instead of the SwiftShader one. ro.* properties are
+# write-once and vendor build.prop is loaded before the APEX rc runs.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.vulkan=powervr
+
 PRODUCT_PACKAGES += \
     generate_firmware \
     generate_firmware.recovery \
