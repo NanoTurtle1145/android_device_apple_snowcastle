@@ -26,6 +26,14 @@ if [ -d "$DRV" ]; then
     fi
 fi
 
+# ---------------------------------------------------------------- nl80211
+# Android 17 (RELEASE_DISABLE_WIFICOND=true) initializes Nl80211Native once
+# inside system_server during boot; cfg80211.ko must be loaded beforehand so
+# the nl80211 generic netlink family exists (pure software modules, no PCIe).
+for m in rfkill cfg80211; do
+    [ -f /vendor/mods/$m.ko ] && insmod /vendor/mods/$m.ko 2>/dev/null
+done
+
 # ---------------------------------------------------------------- CPU
 for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq; do
     [ -w "$f" ] && echo 1200000 > "$f" 2>/dev/null
